@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Maintenance Schedule{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Maintenance Schedule</h1>
+        <p class="subtitle">All tasks that keep your home in good order.</p>
+    </div>
+    <div class="flex gap-sm">
+        <a href="/maintenance/add" class="btn btn-primary">+ Add Task</a>
+    </div>
+</div>
+
+<!-- Filter tabs -->
+<div class="flex gap-sm mb-lg" style="flex-wrap:wrap;">
+    <a href="/maintenance" class="btn btn-sm {% if not filter %}btn-primary{% else %}btn-secondary{% endif %}">
+        All ({{ counts.all }})
+    </a>
+    <a href="/maintenance?filter=overdue" class="btn btn-sm {% if filter == 'overdue' %}btn-primary{% else %}btn-secondary{% endif %}">
+        Overdue ({{ counts.overdue }})
+    </a>
+    <a href="/maintenance?filter=due_soon" class="btn btn-sm {% if filter == 'due_soon' %}btn-primary{% else %}btn-secondary{% endif %}">
+        Due Soon ({{ counts.due_soon }})
+    </a>
+    <a href="/maintenance?filter=upcoming" class="btn btn-sm {% if filter == 'upcoming' %}btn-primary{% else %}btn-secondary{% endif %}">
+        Upcoming ({{ counts.upcoming }})
+    </a>
+</div>
+
+{% if tasks %}
+<div class="card">
+    <ul class="task-list">
+        {% for task in tasks %}
+        <li class="task-item">
+            <div class="task-priority {{ task.priority }}"></div>
+            <div class="task-info">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-meta">
+                    <span class="badge {% if task.status == 'overdue' %}badge-danger{% elif task.status == 'due_soon' %}badge-gold{% else %}badge-muted{% endif %}">
+                        {{ task.status_label }}
+                    </span>
+                    <span>{{ task.category|title }}</span>
+                    <span>Every {{ task.frequency_label }}</span>
+                    {% if task.appliance_name %}
+                    <span>&#9881; {{ task.appliance_name }}</span>
+                    {% endif %}
+                    {% if task.last_completed %}
+                    <span>Last done: {{ task.last_completed_display }}</span>
+                    {% endif %}
+                </div>
+                {% if task.description %}
+                <p class="text-sm text-muted mt-sm">{{ task.description }}</p>
+                {% endif %}
+            </div>
+            <div class="task-actions">
+                {% if task.purchase_url %}
+                <a href="{{ task.purchase_url }}" target="_blank" rel="noopener"
+                   class="btn btn-sm btn-gold" title="Buy {{ task.purchase_item or 'item' }} on Amazon">
+                    &#128722; Buy
+                </a>
+                {% endif %}
+                <button class="btn btn-sm btn-secondary" data-action="complete-task"
+                        data-task-id="{{ task.id }}" title="Mark complete">&#10003;</button>
+                <a href="/maintenance/{{ task.id }}/edit" class="btn btn-sm btn-secondary" title="Edit">&#9998;</a>
+                <form method="POST" action="/maintenance/{{ task.id }}/delete" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" data-action="delete"
+                            data-name="{{ task.title }}" title="Delete">&#10005;</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% else %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">&#128736;</div>
+        {% if filter %}
+        <h3>No {{ filter|replace('_', ' ') }} tasks</h3>
+        <p>There are no tasks matching this filter right now.</p>
+        <a href="/maintenance" class="btn btn-secondary">View All Tasks</a>
+        {% else %}
+        <h3>No maintenance tasks yet</h3>
+        <p>Add appliances to auto-generate tasks, or create custom tasks for anything specific to your home.</p>
+        <div class="flex gap-md" style="justify-content:center;">
+            <a href="/appliances/add" class="btn btn-primary">Add Appliances</a>
+            <a href="/maintenance/add" class="btn btn-secondary">Add Custom Task</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

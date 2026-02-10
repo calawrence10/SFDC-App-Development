@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ error_code }} Error{% endblock %}
+
+{% block content %}
+<div class="empty-state">
+    <div class="empty-icon">&#127807;</div>
+    <h3>{{ error_message | default('Something went wrong') }}</h3>
+    <p>The path through the Golden Wood has led astray. Let us find our way back.</p>
+    <a href="/dashboard" class="btn btn-primary">Return to Dashboard</a>
+</div>
+{% endblock %}

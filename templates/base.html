@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Lórien{% endblock %} — Home Guardian</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    {% block body %}
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">&#127807;</div>
+                <div>
+                    <h1>Lórien</h1>
+                    <div class="brand-subtitle">Home Guardian</div>
+                </div>
+            </div>
+
+            <div class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Overview</div>
+                    <a href="/dashboard" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+                        <span class="nav-icon">&#9776;</span>
+                        Dashboard
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Manage</div>
+                    <a href="/home/setup" class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                        <span class="nav-icon">&#127968;</span>
+                        My Home
+                    </a>
+                    <a href="/appliances" class="nav-link {% if active_page == 'appliances' %}active{% endif %}">
+                        <span class="nav-icon">&#9881;</span>
+                        Appliances
+                    </a>
+                    <a href="/maintenance" class="nav-link {% if active_page == 'maintenance' %}active{% endif %}">
+                        <span class="nav-icon">&#128736;</span>
+                        Maintenance
+                    </a>
+                    <a href="/vendors" class="nav-link {% if active_page == 'vendors' %}active{% endif %}">
+                        <span class="nav-icon">&#128222;</span>
+                        Vendors
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar">{{ user.name[0]|upper if user else '?' }}</div>
+                    <div>
+                        <div>{{ user.name if user else 'Guest' }}</div>
+                        <a href="/logout" style="font-size:0.75rem;color:rgba(255,255,255,0.5);">Sign out</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <button class="hamburger" id="hamburger">&#9776;</button>
+                <span class="brand">&#127807; Lórien</span>
+                <div style="width:28px;"></div>
+            </div>
+
+            {% if flash %}
+            <div class="alert alert-{{ flash.category }}">
+                {{ flash.message }}
+            </div>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% endblock %}
+
+    <script src="/static/js/app.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

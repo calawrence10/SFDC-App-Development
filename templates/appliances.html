@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Appliances{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Appliances</h1>
+        <p class="subtitle">The fixtures and machines that keep your home running.</p>
+    </div>
+    <a href="/appliances/add" class="btn btn-primary">+ Add Appliance</a>
+</div>
+
+{% if appliances %}
+<div class="card-grid">
+    {% for appliance in appliances %}
+    <div class="appliance-card">
+        <div class="appliance-header">
+            <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+                <div class="appliance-icon" id="cat-icon-{{ appliance.id }}">&#9881;</div>
+                <div class="appliance-details">
+                    <h3>{{ appliance.name }}</h3>
+                    <div class="appliance-meta">
+                        {% if appliance.brand %}
+                        <span>{{ appliance.brand }}{% if appliance.model %} {{ appliance.model }}{% endif %}</span>
+                        {% endif %}
+                        {% if appliance.year_installed %}
+                        <span>Installed {{ appliance.year_installed }}</span>
+                        {% endif %}
+                        {% if appliance.location %}
+                        <span>&#128205; {{ appliance.location }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if appliance.notes %}
+        <p class="text-sm text-muted" style="margin-top:0.5rem;">{{ appliance.notes }}</p>
+        {% endif %}
+        <div class="appliance-footer">
+            <span class="badge badge-forest">{{ appliance.category_label }}</span>
+            <div class="flex gap-sm">
+                <a href="/appliances/{{ appliance.id }}/edit" class="btn btn-sm btn-secondary">Edit</a>
+                <form method="POST" action="/appliances/{{ appliance.id }}/delete" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger" data-action="delete"
+                            data-name="{{ appliance.name }}">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">&#9881;</div>
+        <h3>No appliances yet</h3>
+        <p>Add your home's appliances and Lórien will generate a tailored maintenance schedule for each one.</p>
+        <a href="/appliances/add" class="btn btn-primary">Add Your First Appliance</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

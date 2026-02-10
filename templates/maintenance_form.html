@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}{% if task %}Edit Task{% else %}Add Maintenance Task{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{% if task %}Edit Task{% else %}Add Maintenance Task{% endif %}</h1>
+        <p class="subtitle">
+            {% if task %}
+            Update the details for this task.
+            {% else %}
+            Create a custom maintenance task for your home.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="card" style="max-width: 700px;">
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label class="form-label" for="title">Task Name</label>
+            <input type="text" id="title" name="title" class="form-input"
+                   value="{{ task.title if task else '' }}"
+                   placeholder="e.g. Replace water filter" required>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="description">Description</label>
+            <textarea id="description" name="description" class="form-textarea"
+                      placeholder="What does this task involve?">{{ task.description if task else '' }}</textarea>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="frequency_days">Frequency (days)</label>
+                <input type="number" id="frequency_days" name="frequency_days" class="form-input"
+                       value="{{ task.frequency_days if task else '90' }}"
+                       placeholder="e.g. 90" required min="1">
+                <div class="form-hint">
+                    Common: 30 (monthly), 90 (quarterly), 180 (semi-annual), 365 (yearly)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="priority">Priority</label>
+                <select id="priority" name="priority" class="form-select">
+                    {% for value, label in priorities %}
+                    <option value="{{ value }}"
+                        {% if task and task.priority == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="category">Category</label>
+                <select id="category" name="category" class="form-select">
+                    {% for value, label in categories %}
+                    <option value="{{ value }}"
+                        {% if task and task.category == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="appliance_id">Linked Appliance</label>
+                <select id="appliance_id" name="appliance_id" class="form-select">
+                    <option value="">None (general home task)</option>
+                    {% for a in appliances %}
+                    <option value="{{ a.id }}"
+                        {% if task and task.appliance_id == a.id %}selected{% endif %}>{{ a.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="divider-leaf"><span>&#127807;</span></div>
+
+        <h4>Smart Purchase Link</h4>
+        <p class="text-sm text-muted mb-md">Optionally link a product so you can quickly buy what you need.</p>
+
+        <div class="form-group">
+            <label class="form-label" for="purchase_item">Item Name</label>
+            <input type="text" id="purchase_item" name="purchase_item" class="form-input"
+                   value="{{ task.purchase_item if task else '' }}"
+                   placeholder="e.g. HVAC air filter 20x25x1">
+            <div class="form-hint">Type an item name and we'll auto-generate an Amazon search link.</div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="purchase_url">Purchase URL</label>
+            <input type="url" id="purchase_url" name="purchase_url" class="form-input"
+                   value="{{ task.purchase_url if task else '' }}"
+                   placeholder="https://www.amazon.com/...">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if task %}Save Changes{% else %}Create Task{% endif %}
+            </button>
+            <a href="/maintenance" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

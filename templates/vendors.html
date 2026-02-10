@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Trusted Vendors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Trusted Vendors</h1>
+        <p class="subtitle">Your personal directory of reliable service providers.</p>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('addVendorModal')">+ Add Vendor</button>
+</div>
+
+{% if vendors %}
+<div class="card-grid">
+    {% for vendor in vendors %}
+    <div class="vendor-card">
+        <div class="flex justify-between items-center mb-sm">
+            <h3 style="margin:0;">{{ vendor.name }}</h3>
+            <span class="badge badge-forest">{{ vendor.category|title }}</span>
+        </div>
+
+        {% if vendor.rating %}
+        <div class="vendor-rating mb-sm">
+            {% for i in range(vendor.rating) %}&#9733;{% endfor %}{% for i in range(5 - vendor.rating) %}&#9734;{% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="vendor-contact">
+            {% if vendor.phone %}
+            <span>&#128222; {{ vendor.phone }}</span>
+            {% endif %}
+            {% if vendor.email %}
+            <span>&#9993; {{ vendor.email }}</span>
+            {% endif %}
+            {% if vendor.website %}
+            <span>&#127760; <a href="{{ vendor.website }}" target="_blank" rel="noopener">{{ vendor.website }}</a></span>
+            {% endif %}
+            {% if vendor.address %}
+            <span>&#128205; {{ vendor.address }}</span>
+            {% endif %}
+        </div>
+
+        {% if vendor.notes %}
+        <p class="text-sm text-muted mt-sm">{{ vendor.notes }}</p>
+        {% endif %}
+
+        <div class="flex gap-sm mt-md" style="justify-content:flex-end;">
+            <a href="/vendors/{{ vendor.id }}/edit" class="btn btn-sm btn-secondary">Edit</a>
+            <form method="POST" action="/vendors/{{ vendor.id }}/delete" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger" data-action="delete"
+                        data-name="{{ vendor.name }}">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">&#128222;</div>
+        <h3>No vendors yet</h3>
+        <p>Build your trusted network. Add plumbers, electricians, HVAC techs, and other service providers you trust.</p>
+        <button class="btn btn-primary" onclick="openModal('addVendorModal')">Add Your First Vendor</button>
+    </div>
+</div>
+{% endif %}
+
+<!-- Add/Edit Vendor Modal -->
+<div class="modal-overlay" id="addVendorModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>Add Vendor</h2>
+            <button class="modal-close" onclick="closeModal('addVendorModal')">&times;</button>
+        </div>
+        <form method="POST" action="/vendors/add">
+            <div class="form-group">
+                <label class="form-label" for="vendor_name">Name</label>
+                <input type="text" id="vendor_name" name="name" class="form-input"
+                       placeholder="e.g. Mike's Plumbing" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="vendor_category">Category</label>
+                    <select id="vendor_category" name="category" class="form-select" required>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrical">Electrical</option>
+                        <option value="hvac">HVAC</option>
+                        <option value="roofing">Roofing</option>
+                        <option value="landscaping">Landscaping</option>
+                        <option value="painting">Painting</option>
+                        <option value="general">General Contractor</option>
+                        <option value="appliance_repair">Appliance Repair</option>
+                        <option value="pest_control">Pest Control</option>
+                        <option value="cleaning">Cleaning</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="vendor_rating">Rating</label>
+                    <select id="vendor_rating" name="rating" class="form-select">
+                        <option value="0">No rating</option>
+                        <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733;</option>
+                        <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734;</option>
+                        <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734;</option>
+                        <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734;</option>
+                        <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734;</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vendor_phone">Phone</label>
+                <input type="tel" id="vendor_phone" name="phone" class="form-input"
+                       placeholder="(555) 123-4567">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vendor_email">Email</label>
+                <input type="email" id="vendor_email" name="email" class="form-input"
+                       placeholder="contact@vendor.com">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vendor_website">Website</label>
+                <input type="url" id="vendor_website" name="website" class="form-input"
+                       placeholder="https://...">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vendor_address">Address</label>
+                <input type="text" id="vendor_address" name="address" class="form-input"
+                       placeholder="Optional">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vendor_notes">Notes</label>
+                <textarea id="vendor_notes" name="notes" class="form-textarea"
+                          placeholder="How did you find them? What work have they done?"></textarea>
+            </div>
+
+            <div class="form-actions" style="border-top:none;padding-top:0;">
+                <button type="submit" class="btn btn-primary">Add Vendor</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('addVendorModal')">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

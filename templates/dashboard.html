@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Welcome back, {{ user.name.split(' ')[0] }}</h1>
+        <p class="subtitle">Here is the state of your realm.</p>
+    </div>
+</div>
+
+{% if not home %}
+<!-- No home set up yet — show welcome -->
+<div class="card">
+    <div class="welcome-section">
+        <h1>&#127807; Welcome to Lórien</h1>
+        <p>Let us begin by telling Lórien about your home. This will help us create a personalized maintenance schedule.</p>
+        <a href="/home/setup" class="btn btn-primary">Set Up Your Home</a>
+    </div>
+</div>
+
+{% else %}
+<!-- Stats Row -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon overdue">&#9888;</div>
+        <div class="stat-info">
+            <div class="stat-number" data-stat="overdue">{{ overdue_count }}</div>
+            <div class="stat-label">Overdue</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon due-soon">&#128197;</div>
+        <div class="stat-info">
+            <div class="stat-number" data-stat="due-soon">{{ due_soon_count }}</div>
+            <div class="stat-label">Due This Week</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon completed">&#10003;</div>
+        <div class="stat-info">
+            <div class="stat-number" data-stat="completed">{{ completed_count }}</div>
+            <div class="stat-label">Completed (30d)</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon appliances">&#9881;</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ appliance_count }}</div>
+            <div class="stat-label">Appliances</div>
+        </div>
+    </div>
+</div>
+
+<!-- Overdue Tasks -->
+{% if overdue_tasks %}
+<div class="card mb-lg">
+    <div class="card-header">
+        <h3>&#9888; Overdue Tasks</h3>
+        <a href="/maintenance" class="btn btn-sm btn-secondary">View All</a>
+    </div>
+    <ul class="task-list">
+        {% for task in overdue_tasks[:5] %}
+        <li class="task-item">
+            <div class="task-priority {{ task.priority }}"></div>
+            <div class="task-info">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-meta">
+                    <span>{{ task.category|title }}</span>
+                    <span>{{ task.days_overdue }} days overdue</span>
+                    {% if task.appliance_name %}
+                    <span>{{ task.appliance_name }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="task-actions">
+                {% if task.purchase_url %}
+                <a href="{{ task.purchase_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-gold"
+                   title="Buy on Amazon">&#128722;</a>
+                {% endif %}
+                <button class="btn btn-sm btn-secondary" data-action="complete-task" data-task-id="{{ task.id }}"
+                        title="Mark complete">&#10003;</button>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Upcoming Tasks -->
+{% if upcoming_tasks %}
+<div class="card mb-lg">
+    <div class="card-header">
+        <h3>&#128197; Coming Up This Week</h3>
+    </div>
+    <ul class="task-list">
+        {% for task in upcoming_tasks[:5] %}
+        <li class="task-item">
+            <div class="task-priority {{ task.priority }}"></div>
+            <div class="task-info">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-meta">
+                    <span>{{ task.category|title }}</span>
+                    <span>Due in {{ task.days_until_due }} day{{ 's' if task.days_until_due != 1 else '' }}</span>
+                    {% if task.appliance_name %}
+                    <span>{{ task.appliance_name }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="task-actions">
+                {% if task.purchase_url %}
+                <a href="{{ task.purchase_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-gold"
+                   title="Buy on Amazon">&#128722;</a>
+                {% endif %}
+                <button class="btn btn-sm btn-secondary" data-action="complete-task" data-task-id="{{ task.id }}"
+                        title="Mark complete">&#10003;</button>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<!-- Quick Actions -->
+{% if not overdue_tasks and not upcoming_tasks %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">&#10024;</div>
+        <h3>All caught up!</h3>
+        <p>Your home is well-tended. No tasks are due right now.</p>
+        {% if appliance_count == 0 %}
+        <a href="/appliances/add" class="btn btn-primary">Add Your First Appliance</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Completions -->
+{% if recent_completions %}
+<div class="card mt-lg">
+    <div class="card-header">
+        <h3>&#128220; Recent Activity</h3>
+    </div>
+    {% for comp in recent_completions[:5] %}
+    <div class="history-item">
+        <div class="history-dot"></div>
+        <span class="history-date">{{ comp.completed_at_display }}</span>
+        <span>{{ comp.task_title }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% endif %}
+{% endblock %}

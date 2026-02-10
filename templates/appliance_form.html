@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}{% if appliance %}Edit Appliance{% else %}Add Appliance{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{% if appliance %}Edit Appliance{% else %}Add Appliance{% endif %}</h1>
+        <p class="subtitle">
+            {% if appliance %}
+            Update the details for {{ appliance.name }}.
+            {% else %}
+            Register a new appliance in your home.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<div class="card" style="max-width: 700px;">
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="name">Appliance Name</label>
+                <input type="text" id="name" name="name" class="form-input"
+                       value="{{ appliance.name if appliance else '' }}"
+                       placeholder="e.g. Central AC" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="category">Category</label>
+                <select id="category" name="category" class="form-select" required>
+                    <option value="">Select category...</option>
+                    {% for value, label in categories %}
+                    <option value="{{ value }}"
+                        {% if appliance and appliance.category == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="brand">Brand</label>
+                <input type="text" id="brand" name="brand" class="form-input"
+                       value="{{ appliance.brand if appliance else '' }}"
+                       placeholder="e.g. Carrier, LG, Rheem">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="model">Model</label>
+                <input type="text" id="model" name="model" class="form-input"
+                       value="{{ appliance.model if appliance else '' }}"
+                       placeholder="e.g. 24ACC636A003">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label" for="year_installed">Year Installed</label>
+                <input type="number" id="year_installed" name="year_installed" class="form-input"
+                       value="{{ appliance.year_installed if appliance and appliance.year_installed else '' }}"
+                       placeholder="e.g. 2019" min="1950" max="2030">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="location">Location in Home</label>
+                <input type="text" id="location" name="location" class="form-input"
+                       value="{{ appliance.location if appliance else '' }}"
+                       placeholder="e.g. Basement, Kitchen, Garage">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="notes">Notes</label>
+            <textarea id="notes" name="notes" class="form-textarea"
+                      placeholder="Filter size, warranty info, quirks, etc.">{{ appliance.notes if appliance else '' }}</textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if appliance %}Save Changes{% else %}Add Appliance{% endif %}
+            </button>
+            <a href="/appliances" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
