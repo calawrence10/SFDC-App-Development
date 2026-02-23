@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <auraComponent>futAdminDashboard</auraComponent>
+    <description>Field Usage Telemetry analytics dashboard — reveals, hide confidence, and pilot KPIs.</description>
+    <label>FUT Dashboard</label>
+    <motif>Custom79: Zig-Zag</motif>
+</CustomTab>

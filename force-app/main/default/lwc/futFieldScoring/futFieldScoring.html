@@ -1,0 +1,123 @@
+<template>
+    <lightning-card title="Field Discovery &amp; Scoring" icon-name="standard:field_service_dispatching">
+
+        <!-- Toolbar -->
+        <div slot="actions" class="fut-toolbar">
+            <lightning-button
+                label="Score All Tracked"
+                title="Run population scoring for all tracked fields on this object"
+                icon-name="utility:metrics"
+                onclick={handleScoreAll}
+                disabled={isScoringAll}
+                class="slds-m-right_small">
+            </lightning-button>
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                title="Refresh field list"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <div class="slds-m-around_medium">
+
+            <!-- Object selector + search row -->
+            <div class="fut-controls slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-4">
+                    <lightning-combobox
+                        label="Object"
+                        value={selectedObject}
+                        options={objectOptions}
+                        onchange={handleObjectChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_2-of-4">
+                    <lightning-input
+                        type="search"
+                        label="Search fields"
+                        placeholder="Filter by label or API name…"
+                        onchange={handleSearchChange}
+                        value={searchTerm}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-4 slds-grid slds-align_absolute-center">
+                    <lightning-input
+                        type="toggle"
+                        label="Tracked only"
+                        checked={showTrackedOnly}
+                        onchange={handleTrackedToggle}>
+                    </lightning-input>
+                </div>
+            </div>
+
+            <!-- Summary line -->
+            <div class="fut-summary-line slds-m-top_small slds-m-bottom_medium">
+                <span class="slds-badge slds-m-right_x-small">{totalCount} fields</span>
+                <span class="slds-badge slds-badge_success slds-m-right_x-small">{trackedCount} tracked</span>
+                <span class="slds-badge slds-m-right_x-small">{candidateCount} candidate hide</span>
+            </div>
+
+            <!-- Loading -->
+            <template if:true={isLoading}>
+                <div class="fut-spinner-container">
+                    <lightning-spinner alternative-text="Loading fields..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="slds-notify slds-notify_alert slds-theme_error" role="alert">
+                    {error}
+                </div>
+            </template>
+
+            <!-- Field table -->
+            <template if:false={isLoading}>
+                <template if:false={error}>
+                    <lightning-datatable
+                        key-field="fieldApiName"
+                        data={filteredRows}
+                        columns={columns}
+                        sorted-by={sortedBy}
+                        sorted-direction={sortDirection}
+                        onsort={handleSort}
+                        onsave={handleSave}
+                        oncancel={handleCancel}
+                        hide-checkbox-column
+                        draft-values={draftValues}>
+                    </lightning-datatable>
+
+                    <template if:false={filteredRows.length}>
+                        <div class="slds-m-top_medium slds-text-align_center slds-text-color_weak">
+                            No fields match the current filter.
+                        </div>
+                    </template>
+                </template>
+            </template>
+
+            <!-- Scoring in progress indicator -->
+            <template if:true={isScoringAll}>
+                <div class="fut-scoring-indicator slds-m-top_small">
+                    <lightning-spinner alternative-text="Scoring..." size="small"
+                                       variant="brand"></lightning-spinner>
+                    <span class="slds-m-left_small slds-text-color_weak">
+                        Running population scoring asynchronously…
+                    </span>
+                </div>
+            </template>
+
+            <!-- Instructions -->
+            <div class="fut-instructions slds-m-top_large slds-box slds-box_x-small slds-theme_shade">
+                <p class="slds-text-title_bold slds-m-bottom_x-small">How to use</p>
+                <ol class="slds-list_ordered slds-text-body_small">
+                    <li>Toggle <strong>Track?</strong> on to enable telemetry for a field.</li>
+                    <li>Toggle <strong>Candidate Hide?</strong> on for fields you want to test hiding — these will be masked for pilot users.</li>
+                    <li>Click <strong>Score All Tracked</strong> to compute population % and dependency scores.</li>
+                    <li>Review the <strong>Recommendation</strong> column for guidance.</li>
+                    <li>Create a <strong>FUT Pilot Config</strong> record to activate pilot mode for your target users.</li>
+                    <li>Monitor reveal data in the <strong>Admin Dashboard</strong> tab.</li>
+                </ol>
+            </div>
+
+        </div>
+    </lightning-card>
+</template>

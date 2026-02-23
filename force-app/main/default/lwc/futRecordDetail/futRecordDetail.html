@@ -1,0 +1,104 @@
+<template>
+    <lightning-card title={sectionTitle} icon-name="standard:record">
+
+        <!-- Edit action in card header -->
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:edit"
+                alternative-text="Edit"
+                title="Edit record"
+                onclick={handleEdit}
+                variant="border-filled">
+            </lightning-button-icon>
+        </div>
+
+        <!-- Loading spinner -->
+        <template if:true={isLoading}>
+            <div class="fut-spinner-container">
+                <lightning-spinner alternative-text="Loading fields..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template if:true={error}>
+            <div class="slds-m-around_medium">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"
+                                class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-color_error">{error}</span>
+            </div>
+        </template>
+
+        <!-- Main content -->
+        <template if:false={isLoading}>
+            <template if:false={error}>
+
+                <!-- Pilot mode info banner -->
+                <template if:true={pilotBannerVisible}>
+                    <div class="fut-pilot-banner slds-notify slds-notify_alert slds-theme_info slds-m-bottom_small"
+                         role="alert">
+                        <lightning-icon icon-name="utility:info_alt" size="x-small"
+                                        class="slds-m-right_x-small"></lightning-icon>
+                        <span>{pilotBannerText}</span>
+                        <span class="fut-pilot-badge">Field Usage Telemetry Pilot</span>
+                    </div>
+                </template>
+
+                <!-- No tracked fields yet -->
+                <template if:false={hasFields}>
+                    <div class="slds-m-around_medium slds-text-color_weak">
+                        <p>No fields are configured for telemetry on this record type.</p>
+                        <p>Ask your Salesforce admin to set up tracked fields in the
+                            <strong>Field Usage Telemetry</strong> admin app.</p>
+                    </div>
+                </template>
+
+                <!-- Field tiles -->
+                <template if:true={hasFields}>
+                    <div class="fut-record-detail-body slds-m-around_medium">
+
+                        <!-- Standard (non-candidate) fields -->
+                        <dl class="fut-field-section">
+                            <template for:each={standardFields} for:item="field">
+                                <c-fut-field-tile
+                                    key={field.fieldConfigId}
+                                    field-config={field}
+                                    in-pilot-mode={inPilotMode}
+                                    session-key={sessionKey}
+                                    record-id={recordId}
+                                    onfieldrevealed={handleFieldRevealed}>
+                                </c-fut-field-tile>
+                            </template>
+                        </dl>
+
+                        <!-- Candidate-hide fields section -->
+                        <template if:true={candidateFields.length}>
+                            <div class="fut-candidate-section">
+                                <h3 class="fut-candidate-heading">
+                                    <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                    class="slds-m-right_xx-small"></lightning-icon>
+                                    Under Evaluation
+                                    <abbr title="These fields are being evaluated for removal from this page.">ⓘ</abbr>
+                                </h3>
+                                <dl class="fut-field-section">
+                                    <template for:each={candidateFields} for:item="field">
+                                        <c-fut-field-tile
+                                            key={field.fieldConfigId}
+                                            field-config={field}
+                                            in-pilot-mode={inPilotMode}
+                                            session-key={sessionKey}
+                                            record-id={recordId}
+                                            onfieldrevealed={handleFieldRevealed}>
+                                        </c-fut-field-tile>
+                                    </template>
+                                </dl>
+                            </div>
+                        </template>
+
+                    </div>
+                </template>
+
+            </template>
+        </template>
+
+    </lightning-card>
+</template>

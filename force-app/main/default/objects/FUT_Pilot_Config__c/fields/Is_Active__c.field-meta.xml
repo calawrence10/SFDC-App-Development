@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Active__c</fullName>
+    <description>When true and within the start/end date range, this pilot is live and eligible users will see the custom Record Detail component.</description>
+    <defaultValue>true</defaultValue>
+    <externalId>false</externalId>
+    <label>Is Active</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

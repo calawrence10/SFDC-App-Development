@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <auraComponent>futFieldScoring</auraComponent>
+    <description>Browse all fields on a Salesforce object, enable tracking, mark candidates for hiding, and trigger scoring.</description>
+    <label>Field Scoring</label>
+    <motif>Custom80: Zig-Zag</motif>
+</CustomTab>

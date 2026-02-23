@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overall_Hide_Confidence__c</fullName>
+    <description>Composite score (0-100) indicating confidence that this field is safe to hide. Higher = safer to hide. Calculated from population, dependency, and interaction signals.</description>
+    <externalId>false</externalId>
+    <label>Hide Confidence Score</label>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>1</scale>
+    <trackHistory>false</trackHistory>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

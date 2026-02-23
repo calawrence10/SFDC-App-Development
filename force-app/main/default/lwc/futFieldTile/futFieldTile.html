@@ -1,0 +1,51 @@
+<template>
+    <div class={containerClass}>
+        <!-- Field label -->
+        <dt class="fut-field-label slds-item_label slds-text-color_weak slds-truncate"
+            title={fieldLabel}>
+            {fieldLabel}
+        </dt>
+
+        <!-- Field value area -->
+        <dd class="fut-field-value-container slds-item_detail">
+            <template if:false={showRevealButton}>
+                <span class={valueClass}>{displayValue}</span>
+
+                <!-- Copy to clipboard (only when revealed / non-masked) -->
+                <template if:true={showCopyButton}>
+                    <button class="fut-copy-btn slds-button slds-button_icon slds-button_icon-bare"
+                            title="Copy value"
+                            onclick={handleCopy}>
+                        <lightning-icon icon-name="utility:copy_to_clipboard"
+                                        size="xx-small"
+                                        alternative-text="Copy"></lightning-icon>
+                    </button>
+                </template>
+            </template>
+
+            <!-- Masked state: show obfuscated value + Reveal button -->
+            <template if:true={showRevealButton}>
+                <span class="fut-field-value fut-field-value--masked" aria-label="Hidden field value">
+                    ••••••
+                </span>
+                <button class="fut-reveal-btn slds-button slds-button_brand slds-button_small"
+                        onclick={handleReveal}
+                        title="Reveal this field value">
+                    Reveal
+                </button>
+            </template>
+
+            <!-- Re-mask button (only when currently revealed as a candidate-hide field) -->
+            <template if:true={isRevealed}>
+                <button class="fut-remask-btn slds-button slds-button_neutral slds-button_small slds-m-left_x-small"
+                        onclick={handleReMask}
+                        title="Hide this value again">
+                    Hide
+                </button>
+                <span class="fut-revealed-badge slds-badge slds-badge_lightest slds-m-left_x-small">
+                    Revealed
+                </span>
+            </template>
+        </dd>
+    </div>
+</template>

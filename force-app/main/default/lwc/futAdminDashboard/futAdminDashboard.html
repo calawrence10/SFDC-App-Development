@@ -1,0 +1,135 @@
+<template>
+    <div class="fut-admin-dashboard">
+
+        <!-- Header bar -->
+        <div class="fut-dashboard-header slds-page-header">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__figure slds-media__figure_fixed-width">
+                            <lightning-icon icon-name="standard:metrics" size="medium"></lightning-icon>
+                        </div>
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <h1 class="slds-page-header__title">
+                                    Field Usage Telemetry
+                                    <span class="slds-m-left_x-small fut-object-chip">{objectApiName}</span>
+                                </h1>
+                            </div>
+                            <p class="slds-page-header__meta-text">
+                                Pilot: {pilotStartLabel} → {pilotEndLabel}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="slds-page-header__col-actions slds-col_bump-left">
+                    <lightning-combobox
+                        label="Date range"
+                        value={daysBack}
+                        options={dateRangeOptions}
+                        onchange={handleDateRangeChange}
+                        variant="label-inline">
+                    </lightning-combobox>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        title="Refresh"
+                        onclick={handleRefresh}
+                        class="slds-m-left_small">
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI tiles -->
+        <div class="fut-kpi-row">
+            <div class="fut-kpi-tile">
+                <span class="fut-kpi-value">{fieldsTracked}</span>
+                <span class="fut-kpi-label">Fields Tracked</span>
+            </div>
+            <div class="fut-kpi-tile fut-kpi-tile--green">
+                <span class="fut-kpi-value">{fieldsSafeToHide}</span>
+                <span class="fut-kpi-label">Safe to Hide</span>
+            </div>
+            <div class="fut-kpi-tile">
+                <span class="fut-kpi-value">{totalPilotUsers}</span>
+                <span class="fut-kpi-label">Pilot Users</span>
+            </div>
+            <div class="fut-kpi-tile">
+                <span class="fut-kpi-value">{totalInteractions}</span>
+                <span class="fut-kpi-label">Total Interactions</span>
+            </div>
+            <div class="fut-kpi-tile fut-kpi-tile--purple">
+                <span class="fut-kpi-value">{totalReveals}</span>
+                <span class="fut-kpi-label">Total Reveals</span>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="fut-spinner-container">
+                <lightning-spinner alternative-text="Loading telemetry data..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={error}>
+            <div class="slds-m-around_medium">
+                <lightning-icon icon-name="utility:error" size="small" variant="error"
+                                class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-text-color_error">{error}</span>
+            </div>
+        </template>
+
+        <!-- Field stats table -->
+        <template if:false={isLoading}>
+            <template if:false={error}>
+
+                <template if:false={hasStats}>
+                    <div class="slds-m-around_medium slds-text-align_center slds-text-color_weak">
+                        <lightning-icon icon-name="utility:chart" size="large"
+                                        class="slds-m-bottom_medium"></lightning-icon>
+                        <p class="slds-text-heading_small">No telemetry data yet</p>
+                        <p class="slds-m-top_small">
+                            Configure fields in the <strong>Field Scoring</strong> tab,
+                            then set up a pilot in <strong>FUT Pilot Config</strong> to start
+                            collecting interaction data.
+                        </p>
+                    </div>
+                </template>
+
+                <template if:true={hasStats}>
+                    <div class="fut-table-container slds-m-top_medium">
+                        <lightning-datatable
+                            key-field="fieldConfigId"
+                            data={statsWithBadgeClass}
+                            columns={columns}
+                            sorted-by={sortedBy}
+                            sorted-direction={sortDirection}
+                            onsort={handleSort}
+                            hide-checkbox-column
+                            resize-column-disabled>
+                        </lightning-datatable>
+                    </div>
+
+                    <!-- Recommendations legend -->
+                    <div class="fut-legend slds-m-top_small slds-m-around_medium">
+                        <span class="slds-badge slds-badge_success slds-m-right_small">Safe to Hide</span>
+                        <span class="slds-text-body_small slds-m-right_medium">
+                            High confidence — low population, few dependencies, no reveals.
+                        </span>
+                        <span class="slds-badge slds-badge_warning slds-m-right_small">Review Needed</span>
+                        <span class="slds-text-body_small slds-m-right_medium">
+                            Moderate signals — verify before removing.
+                        </span>
+                        <span class="slds-badge slds-badge_error slds-m-right_small">Keep</span>
+                        <span class="slds-text-body_small">
+                            Field is actively used — do not hide.
+                        </span>
+                    </div>
+                </template>
+
+            </template>
+        </template>
+
+    </div>
+</template>

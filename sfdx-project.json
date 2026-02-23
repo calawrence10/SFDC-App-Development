@@ -1,0 +1,20 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "FieldUsageTelemetry",
+      "versionName": "ver 1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "versionDescription": "MVP: Opportunity Field Cleanup Advisor + per-field Reveal Telemetry with pilotable Record Detail replacement"
+    }
+  ],
+  "namespace": "fut",
+  "sfdcLoginUrl": "https://login.salesforce.com",
+  "sourceApiVersion": "59.0",
+  "plugins": {
+    "salesforcedx-vscode-core": {
+      "retrieve-test-code-coverage": true
+    }
+  }
+}

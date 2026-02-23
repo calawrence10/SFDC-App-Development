@@ -1,0 +1,102 @@
+/* futFieldTile styles */
+
+.fut-field-tile {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 0.75rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--slds-c-card-color-border, #e5e5e5);
+    align-items: start;
+}
+
+.fut-field-tile:last-child {
+    border-bottom: none;
+}
+
+.fut-field-tile--masked {
+    background-color: #f9f7fd;
+}
+
+.fut-field-tile--revealed {
+    background-color: #eaf5ea;
+    transition: background-color 0.4s ease;
+}
+
+.fut-field-label {
+    font-size: 0.75rem;
+    color: #706e6b;
+    font-weight: 400;
+    padding-top: 0.1rem;
+}
+
+.fut-field-value-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    min-height: 1.5rem;
+}
+
+.fut-field-value {
+    font-size: 0.875rem;
+    color: #181818;
+    word-break: break-word;
+}
+
+.fut-field-value--masked {
+    font-size: 1rem;
+    color: #aeaeae;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    user-select: none;
+}
+
+.fut-reveal-btn {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    height: auto;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    background: #6558b1;
+    border-color: #6558b1;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fut-reveal-btn:hover {
+    background: #4f3f9e;
+    border-color: #4f3f9e;
+}
+
+.fut-remask-btn {
+    font-size: 0.75rem;
+    padding: 0.125rem 0.5rem;
+    height: auto;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.fut-copy-btn {
+    opacity: 0;
+    transition: opacity 0.15s;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.fut-field-tile:hover .fut-copy-btn {
+    opacity: 1;
+}
+
+.fut-revealed-badge {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    background: #e8f5e9;
+    border-color: #81c784;
+    color: #2e7d32;
+    border-radius: 1rem;
+}

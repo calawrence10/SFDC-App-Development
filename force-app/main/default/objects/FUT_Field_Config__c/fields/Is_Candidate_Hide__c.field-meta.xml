@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Candidate_Hide__c</fullName>
+    <description>When true, the field is treated as a candidate to hide and will be masked in the custom Record Detail component for pilot users.</description>
+    <defaultValue>false</defaultValue>
+    <externalId>false</externalId>
+    <label>Is Candidate Hide</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>
